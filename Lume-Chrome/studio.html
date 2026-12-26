@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><title>Lume • Estúdio</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <h1><img src="icon.png" />Lume</h1>
+      <a href="studio.html">Gravações</a
+      ><input id="name" hidden maxlength="100" /><span id="state"
+        >Neste dispositivo</span
+      ><button id="export" class="primary" hidden>Exportar vídeo ↓</button>
+    </header>
+    <main id="library" hidden>
+      <small>ARQUIVO LOCAL</small>
+      <h2>Minhas gravações</h2>
+      <p id="info"></p>
+      <div id="cards"></div>
+    </main>
+    <main id="capture" hidden>
+      <small>CAPTURA</small>
+      <h2 id="clock">Preparando…</h2>
+      <p id="help">Mantenha esta aba aberta até o fim da gravação.</p>
+      <button id="finish" class="danger" hidden>■　Parar e editar</button>
+    </main>
+    <div id="editor" hidden>
+      <article>
+        <div id="screen"><canvas id="canvas"></canvas></div>
+        <div id="transport">
+          <button id="play">▶</button><output id="time"></output><span></span
+          ><button id="add">＋ Zoom aqui</button>
+        </div>
+        <div id="track">
+          <div id="marks"></div>
+          <input type="range" id="seek" step=".001" min="0" value="0" />
+        </div>
+        <p id="tip">
+          Clique na imagem para escolher o foco de um zoom. Os pontos verdes são
+          cliques gravados.
+        </p>
+        <div id="zooms"></div>
+      </article>
+      <aside>
+        <small>ENQUADRAMENTO</small>
+        <label
+          >Formato<select id="ratio">
+            <option value="0">Original</option>
+            <option value="1.77777778">16 ∶ 9</option>
+            <option value="1.333333">4 ∶ 3</option>
+            <option value="1">Quadrado</option>
+            <option value="0.5625">9 ∶ 16</option>
+          </select></label
+        >
+        <label
+          >Fundo<select id="bg">
+            <option>Névoa</option>
+            <option>Aurora</option>
+            <option>Pêssego</option>
+            <option>Grafite</option>
+            <option>Cor sólida</option>
+            <option>Gradiente</option>
+            <option>Imagem</option>
+          </select></label
+        >
+        <label
+          >Cores
+          <div>
+            <input type="color" id="color" value="#6f74ff" /><input
+              type="color"
+              id="endColor"
+              value="#ffd1be"
+            /></div
+        ></label>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" />
+        <label
+          >Margem (%) <output></output
+          ><input id="pad" type="range" min="0" max="20" value="6"
+        /></label>
+        <label
+          >Cantos (px) <output></output
+          ><input id="radius" type="range" min="0" max="70" value="18"
+        /></label>
+        <label
+          >Sombra <output></output
+          ><input id="shadow" type="range" min="0" max="100" value="40"
+        /></label>
+        <label>Moldura de navegador<input type="checkbox" id="frame" /></label>
+        <hr />
+        <small>TEMPO E ÁUDIO</small>
+        <p id="length"></p>
+        <button id="full">Usar vídeo inteiro em 1×</button>
+        <label
+          >Início (s)<input
+            type="number"
+            id="from"
+            min="0"
+            step=".01"
+            value="0"
+        /></label>
+        <label>Fim (s)<input type="number" id="to" min="0" step=".01" /></label>
+        <label
+          >Velocidade<select id="speed">
+            <option>0.5</option>
+            <option>0.75</option>
+            <option selected>1</option>
+            <option>1.25</option>
+            <option>1.5</option>
+            <option>2</option>
+            <option>3</option>
+          </select></label
+        >
+        <label>Sem áudio<input type="checkbox" id="mute" /></label>
+        <hr />
+        <small>EXPORTAÇÃO</small>
+        <label
+          >Resolução<select id="quality">
+            <option value="1280">720p</option>
+            <option value="1920" selected>1080p</option>
+            <option value="2560">1440p</option>
+            <option value="3840">4K</option>
+          </select></label
+        >
+        <label
+          >FPS<select id="fps">
+            <option>60</option>
+            <option>30</option>
+          </select></label
+        >
+        <label
+          >Arquivo<select id="format">
+            <option>WebM</option>
+            <option value="MP4" selected>MP4 · H.264</option>
+          </select></label
+        >
+        <p>FPS fixos na exportação. Quadros da gravação podem se repetir.</p>
+        <button id="raw">Baixar original</button>
+      </aside>
+    </div>
+    <dialog id="progress">
+      <small>EXPORTANDO</small>
+      <h2 id="percent">0%</h2>
+      <p id="renderStatus"></p>
+      <p>Mantenha o editor aberto até o download.</p>
+      <button id="cancel">Cancelar</button>
+    </dialog>
+    <video id="video" playsinline hidden></video>
+    <script src="fix-webm-duration.js"></script>
+    <script src="cursor.js"></script>
+    <script src="db.js"></script>
+    <script src="record.js"></script>
+    <script src="export.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

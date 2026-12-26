@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Lume • Gravador de sites",
+  "version": "1.2.0",
+  "minimum_chrome_version": "120",
+  "description": "Grave uma aba com cursor suave. Edite o fundo, os cortes e os zooms localmente.",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "scripting",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lume"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "commands": {
+    "stop": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Encerrar gravação"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><link rel="stylesheet" href="style.css" />
+  <body class="popup">
+    <h1><img src="icon.png" />Lume <small>GRAVADOR</small></h1>
+    <section id="options">
+      <label
+        >Capturar<select id="source">
+          <option value="tab">Aba atual</option>
+          <option value="display">Tela ou janela</option>
+        </select></label
+      >
+      <div id="cursor">
+        <label
+          >Cursor<select id="kind">
+            <option>Preto</option>
+            <option>Branco</option>
+            <option>Lima</option>
+            <option>Original</option>
+          </select></label
+        >
+        <label
+          >Estados automáticos<input type="checkbox" id="states" checked
+        /></label>
+        <div id="samples" title="Padrão · Hover · Texto · Carregamento"></div>
+        <label
+          >Suavização <output></output
+          ><input id="smooth" type="range" min="0" max="100" value="55"
+        /></label>
+        <label
+          >Tamanho <output></output
+          ><input id="size" type="range" min="16" max="72" value="32"
+        /></label>
+        <label
+          >Destacar cliques<input type="checkbox" id="ring" checked
+        /></label>
+      </div>
+      <p id="native" hidden>
+        Tela e janela usam o cursor do sistema. Para suavizar, escolha Aba
+        atual.
+      </p>
+      <label>Áudio da fonte<input type="checkbox" id="sound" /></label>
+      <label>Microfone<input type="checkbox" id="mic" /></label>
+      <label
+        >Quadros por segundo<select id="fps">
+          <option>60</option>
+          <option>30</option>
+        </select></label
+      >
+      <p>Sem zoom automático. Edite depois.</p>
+      <button class="primary" id="start">●　Iniciar gravação</button>
+    </section>
+    <section id="active" hidden>
+      <p>Gravação em andamento · Alt + Shift + X</p>
+      <button class="danger" id="stop">■　Parar e editar</button>
+    </section>
+    <button id="library">Minhas gravações　↗</button>
+    <p id="error"></p>
+    <script src="cursor.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

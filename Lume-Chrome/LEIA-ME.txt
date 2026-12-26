@@ -1,0 +1,46 @@
+LUME 1.2.0 • Chrome 120 ou mais recente, computador
+
+INSTALAR
+Extraia o ZIP em uma pasta permanente. Abra chrome://extensions, ative Modo do desenvolvedor, clique em Carregar sem compactação e escolha a pasta que contém manifest.json. Fixe o Lume no menu de extensões. Não apague nem mova essa pasta enquanto usar a extensão.
+
+PRIMEIRA GRAVAÇÃO
+1. Abra o site ou localhost. Desative o cursor personalizado do próprio site se ele desenhar uma segunda seta.
+2. Abra o Lume e selecione Aba atual. Experimente 55% de suavização, 32 px e 60 fps. O cursor é aplicado durante a captura, inclusive no original. A posição real do clique continua sendo a do mouse. Espere o cursor alcançar o alvo antes de clicar.
+3. Clique em Iniciar gravação. Se usar o microfone, autorize o acesso. Aguarde REC no ícone e mova o mouse. Mantenha a aba do gravador aberta.
+4. Use Alt + Shift + X ou o botão Parar e editar. Se o atalho estiver ocupado, altere em chrome://extensions/shortcuts. Ao parar, o original é salvo no perfil atual. Faça um teste de 10 segundos antes de uma apresentação longa.
+
+EDITAR
+A gravação começa sem zoom. Arraste a barra de tempo e clique na prévia no ponto que deseja ampliar. Outra opção é clicar em um marcador verde para destacar aquela ação. Ajuste início, duração, ampliação e posição. Zoom nos cliques gera aproximações em lote. Limpar zooms volta ao enquadramento integral.
+Escolha fundo, proporção e margens. Para ver apenas a página, use formato Original, margem, cantos e sombra em zero e desligue a moldura. Para cortar, defina início e fim em segundos e reproduza. Os ajustes são salvos ao editar. Evite editar o mesmo projeto em duas abas.
+EXPORTAÇÃO 1.2
+MP4 com H.264 e 60 FPS é o padrão na primeira abertura de projetos novos e antigos nesta versão. Ajustes posteriores ficam salvos por projeto. Para manter o formato original da captura sem edição, use Baixar original (WebM).
+Clique em Exportar vídeo e deixe o editor aberto. O programa processa cada quadro e valida os tempos e o codec do MP4 antes de baixar. Se o Chrome não oferecer H.264 na configuração escolhida, a Lume avisa e interrompe a exportação. Experimente 1080p ou 720p. A opção WebM continua disponível separadamente.
+A duração é arredondada ao quadro mais próximo. A saída de 60 FPS usa um quadro a cada 1/60 s mesmo se o processamento demorar mais que o vídeo. Movimentos ausentes na captura não são reconstruídos. A Lume repete quadros conforme necessário e calcula os zooms a cada quadro. O áudio do MP4 usa AAC quando a gravação contém áudio e Sem áudio está desmarcado. A velocidade afeta o tom do áudio, use 1× para preservar a voz.
+O processamento usa memória local, sobretudo para arquivos longos e resoluções altas. Evite fechar, recarregar ou suspender a aba durante a exportação.
+
+ARQUIVO LOCAL
+Minhas gravações permite reabrir, renomear no editor, baixar ou excluir. Salvar todos os originais cria uma subpasta com os WebM sem edições, se o navegador permitir escolher pastas. Exporte também as versões editadas que deseja preservar. Desinstalar a extensão ou apagar os dados do perfil pode eliminar projetos. A captura fica em memória até parar. Uma interrupção ou falta de memória pode perder o vídeo. Prefira tomadas curtas.
+
+LIMITES
+Aba atual funciona em sites comuns HTTP e HTTPS, sem barra de endereço. Páginas internas, Chrome Web Store, conteúdo protegido, iframes e cursores próprios podem limitar a captura ou a suavização. Trocar de domínio pode encerrar a gravação. Se a seta ficar presa, recarregue a página depois de parar.
+Tela ou janela usa o ponteiro nativo e não registra coordenadas. Escolha a fonte na janela do Chrome. A disponibilidade de áudio depende da fonte. O zoom manual na prévia funciona nos dois modos.
+Sem webcam, GIF, legendas automáticas ou hospedagem. Não há envio de mídia a servidores. Evite gravar dados sensíveis. O Lume usa acesso temporário à aba para o cursor e a captura, armazenamento local para preferências e projetos e unlimitedStorage para vídeos maiores. O espaço em disco continua limitado.
+O arquivo LICENSE acompanha a dependência fix-webm-duration.
+
+ATUALIZAÇÃO 1.1
+Termine a gravação e exporte os vídeos importantes. Feche o editor. Extraia os arquivos por cima dos antigos na mesma pasta onde está o manifest.json. Em chrome://extensions, use o botão de recarregar do Lume. Não remova a extensão. A mesma pasta conserva a identidade da instalação local.
+
+ESTADOS AUTOMÁTICOS
+Escolha Aba atual e um cursor Preto, Branco ou Lima. A opção Estados automáticos vem ligada. Desligue para manter a seta fixa durante a gravação.
+• A mão indica links, botões e elementos com cursor pointer.
+• O cursor em I aparece em campos de texto, áreas editáveis e texto selecionável reconhecido.
+• O anel gira quando o site sinaliza espera no elemento ou em sua região com aria-busy="true", cursor wait ou progress. A extensão não acompanha requisições de rede.
+• A seta é usada no restante da página.
+Para controlar o estado no seu próprio site, adicione data-lume-cursor="hover", "text", "loading" ou "arrow" ao elemento desejado. Remova o atributo ao terminar. Prefira aria-busy em regiões realmente ocupadas.
+A aparência é incorporada à captura. Gravações anteriores permanecem iguais.
+
+VERSÃO 1.1.2
+A seção Tempo e áudio mostra a duração original do projeto e a duração estimada da exportação. Usar vídeo inteiro em 1× redefine o início, o fim e a velocidade. Os zooms e as opções de aparência são preservados. Os limites internos dos blocos WebM são corrigidos na leitura e na exportação. Isso não recupera quadros ausentes. Para atualizar, siga as instruções de atualização acima, mantendo a pasta original.
+
+DEPENDÊNCIAS LOCAIS
+Mediabunny e @mediabunny/aac-encoder 1.66.8 (MPL 2.0), com codificador AAC via FFmpeg (LGPL 2.1 ou posterior). Consulte vendor/README.md, vendor/licenses, vendor/src e os arquivos de licença na mesma pasta. Pacotes e fontes correspondentes em https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz e https://registry.npmjs.org/@mediabunny/aac-encoder/-/aac-encoder-1.66.8.tgz. O codificador AAC local usa WebAssembly.
